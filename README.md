@@ -1,5 +1,7 @@
 # home-vpn-setup
 
+**简体中文** | [English](README.en.md)
+
 一个面向零基础用户的 AI Agent Skill：一步步带你自建一条只属于自己和家人的家用线路（海外 VPS + Xray VLESS/REALITY + 免费客户端 Hiddify），并自带全链路网络体检、被墙检测与一键换伪装域名急救能力。
 
 不用懂 Linux、不用记命令——把 Skill 装进你的 AI 工具里，直接说一句 **「帮我搭一个家用 VPN」** 或 **「我的 VPN 连不上了」**，AI 会按步骤手把手带你完成。
