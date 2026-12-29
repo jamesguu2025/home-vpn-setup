@@ -607,8 +607,12 @@ cmd_check_body() {
         else
             err "IP 被墙：ping 和 TCP 全断。提工单换 IP，一般更容易免费。"
         fi
-        echo "  → $v6_line"
-        echo "  → 提工单换 IP，请对方先报价；拿到新 IP 后先后台 Reboot，再运行 update <新IP>。"
+        echo "  → 换 IP 引导步骤（完整操作与工单模板见 references/troubleshooting.md）："
+        echo "    1. 临时应急：$v6_line"
+        echo "    2. 申请换 IP：登录服务商后台查看自助换 IP，或提工单（请对方先报价再操作）。"
+        echo "    3. 必做重启：拿到新 IP 后先在后台点 Reboot（千万别点 Reinstall），等 2 分钟。"
+        echo "    4. 更新验收：运行 vpn.sh update <新IP>，再运行 vpn.sh check 确认国内已通。"
+        echo "    5. 换新链接：运行 vpn.sh link / link backup，所有设备删旧节点、导新链接。"
         return 0
     fi
     $wifi_jitter && echo "  提醒：检测到本机 WiFi 抖动（网关延迟 >50ms），可排查路由器信道/干扰。"

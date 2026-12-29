@@ -18,13 +18,31 @@
 | 服务器出口访问 Google 异常 | 服务器上游网络故障 | 稍后再试，持续出现则提工单 |
 | Globalping 不可达/超时（已降级） | 本机访问测量 API 失败 | 结合本机直连与 SSH 结果先判，或切手机移动数据重试 |
 
-### 换 IP 的正确顺序
+### IP 被封后，如何一步步引导用户换 IP（零基础版）
 
-1. 提工单，请对方先报价再操作。
-2. 拿到新 IP 后，**先在后台点 Reboot**。刚换完时服务器内部还是旧配置，新旧 IP 都不通，重启才生效。
-3. 等 2 分钟，运行 `vpn.sh update <新IP>`。
-4. 运行 `vpn.sh check` 确认国内能连。
-5. 所有设备删除旧节点，导入新链接。
+当 `vpn.sh check` 明确判定为「IP 被墙（ping 通、TCP 全断）」或「IP 被完全封锁（ping 和 TCP 全断）」时，**不要折腾换端口或换伪装域名，直接按以下 5 步一次只讲一步地带着用户换 IP**：
+
+1. **先解决临时上网（如果需要）**：
+   - 如果体检显示 IPv6 应急通道可用：引导用户把手机关掉 WiFi、用 4G/5G 移动数据，导入 `vpn.sh link ipv6` 生成的应急链接先恢复上网（DMIT/咸鱼云/搬瓦工的官网后台在国内通常也能直接打开，打不开时再用 IPv6）。
+2. **去服务商后台申请换 IP（由用户亲自操作）**：
+   - **DMIT**：登录后台 → 先看服务详情页有没有自助换 IP 按钮；没有就点 **Support → Open Ticket（提交工单）**，直接把下面这段英文复制发给客服（提醒用户把 `<旧IP>` 换成真实 IP）：
+     > Hi, my VPS IP `<旧IP>` is blocked in China (TCP ports unreachable from mainland China). Could you please help replace it with a new IPv4? Please let me know the fee before proceeding if it's not free. Thanks!
+   - **咸鱼云（SaltyFish）**：登录中文后台 → 在服务详情或工单里直接用中文申请更换被墙 IP（先确认费用）。
+   - **搬瓦工（BandwagonHost）**：登录 KiwiVM 面板 → 点左侧更换 IP 入口（按页面提示自助更换，通常会标明是否免费或收费）。
+   - *说明*：ping 和 TCP 全断时一般更容易免费换；ping 通但 TCP 全断时部分商家会收一次换 IP 费（常见 \$5–\$10），让对方先报价确认再操作。
+3. **拿到新 IP 后，先点「重启（Reboot）」——最容易踩的坑！**
+   - 告诉用户：拿到新 IP 后，**先在服务商后台点一下 `Reboot`（重启电脑）**，等 **2 分钟**再告诉我新 IP。
+   - **重点强调**：点的是 **Reboot（重启）**，**千万不要点 Reinstall（重装系统）**！刚换完 IP 时服务器内部网络配置还是旧的，不重启新旧 IP 都会连不上。
+4. **更新本地配置并验收**：
+   - 收到用户发来的新 IP 后，帮他依次运行：
+     ```bash
+     bash <skill目录>/scripts/vpn.sh update <新IP>
+     bash <skill目录>/scripts/vpn.sh check
+     ```
+   - `update` 不会重装服务器，只会同步更新本地记录和节点链接；等 `check` 显示「服务器正常，国内能连上主通道」后再进入下一步。
+   - *注意*：如果用户不小心点了重装系统导致 `update` 报错，再改用 `vpn.sh deploy <新IP> --new` 全新部署。
+5. **所有电脑和手机删旧节点、导新链接**：
+   - 依次运行 `vpn.sh link`（主通道）和 `vpn.sh link backup`（备用通道），带着用户在每台设备的 Hiddify 里**删掉旧的 `Home-Main` / `Home-Backup`，导入新链接**并测试打开 Google。
 
 ## 2. 服务正常但连不上
 
