@@ -32,6 +32,16 @@ I packaged my real-world setup, hard-won troubleshooting lessons, and automation
 
 ---
 
+## Key Advantages of This Self-Hosted Setup
+
+- **Fast speeds even at peak hours**: China-optimized routes (CN2 GIA / 9929 / CMIN2) paired with **TCP BBR** enabled automatically—no fighting strangers for bandwidth, smooth **4K streaming**, video calls, and AI tools even during evening peak hours.
+- **High stability with built-in redundancy**: Uses **VLESS + XTLS-Vision + REALITY (TCP)** with **443 primary + 8443 backup + IPv6 emergency** channels configured out of the box—switch to backup in one click if a port ever gets interfered with.
+- **Dedicated clean IP**: Shared only with your household, drastically cutting down Google CAPTCHAs and ChatGPT/Claude risk flags caused by crowded shared proxies.
+- **Zero slowdown on domestic sites**: Smart split-tunneling sends local traffic directly without detouring overseas.
+- **Cost-effective**: Typically ~1/3 the annual cost of major commercial VPNs while covering all your family's computers and phones.
+
+---
+
 ## Quick Install
 
 Works with any desktop AI tool that supports `SKILL.md` and local command execution (e.g., **Claude Code**, **Claude Desktop (Code tab)**, **Antigravity**, **Cursor**).
